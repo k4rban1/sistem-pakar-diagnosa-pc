@@ -1,0 +1,74 @@
+{
+  "title": "Sistem Pakar Diagnosis Kerusakan PC",
+  "sources": [
+    "Tim Teknisi Komputer - panduan troubleshooting hardware PC desktop (ringkasan pengetahuan umum)",
+    "Mueller, S. Upgrading and Repairing PCs (Que Publishing) - bab troubleshooting",
+    "Shortliffe & Buchanan (1975). A Model of Inexact Reasoning in Medicine (Certainty Factor / MYCIN)"
+  ],
+  "confidence_levels": {
+    "0": {"label": "Tidak", "cf": 0.0},
+    "1": {"label": "Tidak yakin", "cf": 0.2},
+    "2": {"label": "Ragu-ragu", "cf": 0.4},
+    "3": {"label": "Cukup yakin", "cf": 0.6},
+    "4": {"label": "Yakin", "cf": 0.8},
+    "5": {"label": "Sangat yakin", "cf": 1.0}
+  },
+  "symptoms": {
+    "G01": "PC tidak menyala sama sekali (tidak ada lampu/kipas)",
+    "G02": "Lampu dan kipas menyala, tetapi layar tidak menampilkan apa pun",
+    "G03": "Terdengar bunyi beep berulang saat PC dinyalakan",
+    "G04": "PC restart atau mati sendiri secara tiba-tiba",
+    "G05": "Suhu CPU tinggi atau kipas berisik/berputar sangat kencang",
+    "G06": "Muncul layar biru (Blue Screen / BSOD)",
+    "G07": "Proses booting sangat lambat",
+    "G08": "Terdengar bunyi klik/gesekan dari harddisk",
+    "G09": "Muncul pesan 'No bootable device' / sistem operasi tidak ditemukan",
+    "G10": "Aplikasi sering not responding / hang",
+    "G11": "Layar berkedip, bergaris, atau muncul artefak gambar",
+    "G12": "Masalah muncul saat menjalankan aplikasi berat / game"
+  },
+  "diagnoses": {
+    "K01": {
+      "name": "Kerusakan Power Supply (PSU)",
+      "solution": "Periksa kabel daya, uji dengan PSU pengganti, atau ganti PSU."
+    },
+    "K02": {
+      "name": "Kerusakan / Kontak Buruk RAM",
+      "solution": "Cabut lalu pasang ulang RAM, bersihkan kontak, uji satu per satu, atau ganti RAM."
+    },
+    "K03": {
+      "name": "Overheating (Pendingin/Thermal Paste Bermasalah)",
+      "solution": "Bersihkan debu, ganti thermal paste, pastikan kipas CPU berfungsi dan sirkulasi udara baik."
+    },
+    "K04": {
+      "name": "Kerusakan Harddisk / Storage",
+      "solution": "Backup data segera, cek kesehatan disk (SMART), ganti harddisk atau pakai SSD."
+    },
+    "K05": {
+      "name": "Kerusakan VGA / Kartu Grafis",
+      "solution": "Pasang ulang kartu grafis, update driver, cek suhu GPU, uji dengan VGA lain."
+    },
+    "K06": {
+      "name": "Kegagalan / Korupsi Sistem Operasi",
+      "solution": "Jalankan perbaikan startup, scan malware, atau instal ulang sistem operasi."
+    }
+  },
+  "rules": [
+    {"id": "R01", "if": ["G01"], "then": "K01", "cf": 0.90},
+    {"id": "R02", "if": ["G04"], "then": "K01", "cf": 0.50},
+    {"id": "R03", "if": ["G03"], "then": "K02", "cf": 0.80},
+    {"id": "R04", "if": ["G02", "G03"], "then": "K02", "cf": 0.90},
+    {"id": "R05", "if": ["G06", "G10"], "then": "K02", "cf": 0.60},
+    {"id": "R06", "if": ["G05", "G04"], "then": "K03", "cf": 0.85},
+    {"id": "R07", "if": ["G05", "G12"], "then": "K03", "cf": 0.70},
+    {"id": "R08", "if": ["G08"], "then": "K04", "cf": 0.90},
+    {"id": "R09", "if": ["G09"], "then": "K04", "cf": 0.60},
+    {"id": "R10", "if": ["G07", "G10"], "then": "K04", "cf": 0.50},
+    {"id": "R11", "if": ["G11"], "then": "K05", "cf": 0.80},
+    {"id": "R12", "if": ["G11", "G12"], "then": "K05", "cf": 0.90},
+    {"id": "R13", "if": ["G02"], "then": "K05", "cf": 0.40},
+    {"id": "R14", "if": ["G06", "G07"], "then": "K06", "cf": 0.70},
+    {"id": "R15", "if": ["G09"], "then": "K06", "cf": 0.40},
+    {"id": "R16", "if": ["G10", "G07"], "then": "K06", "cf": 0.60}
+  ]
+}

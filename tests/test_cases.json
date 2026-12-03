@@ -1,0 +1,12 @@
+[
+  {"id": "T01", "name": "PC mati total", "input": {"G01": 1.0}, "expected": "K01"},
+  {"id": "T02", "name": "Layar kosong + beep", "input": {"G02": 1.0, "G03": 1.0}, "expected": "K02"},
+  {"id": "T03", "name": "Panas + restart sendiri", "input": {"G05": 0.8, "G04": 0.8}, "expected": "K03"},
+  {"id": "T04", "name": "Harddisk berbunyi klik", "input": {"G08": 1.0}, "expected": "K04"},
+  {"id": "T05", "name": "Layar bergaris saat main game", "input": {"G11": 0.8, "G12": 0.6}, "expected": "K05"},
+  {"id": "T06", "name": "BSOD + booting lambat", "input": {"G06": 1.0, "G07": 0.8}, "expected": "K06"},
+  {"id": "T07", "name": "Tanpa gejala (kasus tanpa aturan cocok)", "input": {}, "expected": null},
+  {"id": "T08", "name": "Harddisk klik + OS tidak ditemukan", "input": {"G09": 1.0, "G08": 1.0}, "expected": "K04"},
+  {"id": "T09", "name": "Gejala ragu-ragu (restart sendiri)", "input": {"G04": 0.6}, "expected": "K01"},
+  {"id": "T10", "name": "Hang + booting lambat (ambigu)", "input": {"G10": 1.0, "G07": 1.0}, "expected": "K06"}
+]

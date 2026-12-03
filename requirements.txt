@@ -1,0 +1,2 @@
+# Tidak ada dependensi eksternal.
+# Cukup Python 3.8+ (hanya memakai library standar).
